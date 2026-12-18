@@ -68,7 +68,18 @@
 
   /* Photo + text */
   .eos .eos-future .eos-two{grid-template-columns:5fr 7fr}
+  .eos .eos-film{margin-top:72px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--eos-ink);box-shadow:0 18px 50px rgba(20,19,19,.14)}
+  .eos .eos-film iframe{display:block;width:100%;height:100%;border:0}
   .eos .eos-future .eos-pic{aspect-ratio:1/1}
+  /* photo carousel: cross-fades, advanced by the script at the end of the block */
+  .eos .eos-slides{position:relative}
+  .eos .eos-slides img{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+  .eos .eos-slides img.is-on{opacity:1}
+  .eos .eos-dots{position:absolute;left:0;right:0;bottom:12px;z-index:2;display:flex;justify-content:center;gap:2px}
+  .eos .eos-dots button{all:unset;box-sizing:border-box;width:22px;height:22px;display:grid;place-items:center;cursor:pointer}
+  .eos .eos-dots button::before{content:"";width:8px;height:8px;border-radius:8px;background:rgba(255,255,255,.7);transition:width .3s,background .3s}
+  .eos .eos-dots button[aria-current="true"]::before{width:20px;background:var(--eos-orange)}
+  .eos .eos-dots button:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:6px}
   .eos .eos-future .eos-h2{margin-bottom:24px}
 
   /* Objectives */
@@ -150,6 +161,7 @@
 
   @media(max-width:1024px){
     .eos .eos-sec{padding:72px 0}
+    .eos .eos-film{margin-top:48px}
     .eos .eos-two,.eos .eos-give__top{gap:40px}
     .eos .eos-h2{font-size:40px;line-height:45px}
     .eos .eos-hero h1{font-size:58px}
@@ -180,6 +192,7 @@
     .eos{font-size:16px}
     .eos .eos-wrap{padding:0 20px}
     .eos .eos-sec{padding:56px 0}
+    .eos .eos-film{margin-top:36px;border-radius:12px}
     .eos .eos-h2{font-size:34px;line-height:40px}
     .eos .eos-hero{padding:48px 0 130px}
     .eos .eos-hero h1{font-size:42px}
@@ -259,8 +272,8 @@
         </dl>
         <dl class="eos-given">
           <div><dt>educational supplies distributed</dt><dd>3,000<i>+</i></dd></div>
-          <div><dt>sanitary pads</dt><dd>25,000<i>+</i></dd></div>
           <div><dt>menstrual pack distributed</dt><dd>2,500<i>+</i></dd></div>
+          <div><dt>community members impacted</dt><dd>1,500<i>+</i></dd></div>
         </dl>
         <p class="eos-glance__note">These figures document the summit’s reported reach and delivered activities. The educational sessions, awards, and support provided opportunities for longer-term benefits. The Foundation will continue engaging with participating schools and conducting follow-up activities to monitor progress, assess outcomes, and document the programme’s longer-term impact.</p>
       </div>
@@ -280,11 +293,20 @@
         <figure class="eos-pic"><img src="images/impact-entry-cover.jpg" alt="Students in school uniform smiling and waving at the camera" loading="lazy" style="object-position:40% 30%"></figure>
       </div>
     </div>
+    <div class="eos-wrap">
+      <div class="eos-film"><iframe src="https://player.vimeo.com/video/1256581490?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" title="Edo 1000 Girls Summit 2026 video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+    </div>
   </section>
 
   <section class="eos-sec eos-soft eos-future">
     <div class="eos-wrap eos-two">
-      <figure class="eos-pic"><img src="images/girls-cheering.jpg" alt="Students in the audience cheering with their arms raised" loading="lazy"></figure>
+      <figure class="eos-pic eos-slides" data-eos-slides>
+        <img class="is-on" src="images/girls-cheering.jpg" alt="Students in the audience cheering with their arms raised" loading="lazy">
+        <img src="images/girls-waving.jpg" alt="Students smiling and waving as they arrive at the summit" loading="lazy" style="object-position:55% 40%">
+        <img src="images/girls-with-gift-bags.jpg" alt="Two students holding up the Foundation bags they received" loading="lazy" style="object-position:50% 40%">
+        <img src="images/students-listening.jpg" alt="Students seated in the hall listening to a session" loading="lazy">
+        <img src="images/laptop-winners-in-hall.jpg" alt="Two students holding their laptop awards in front of the audience" loading="lazy" style="object-position:40% 50%">
+      </figure>
       <div>
         <h2 class="eos-h2">A Future Worth Investing In</h2>
         <div class="eos-copy">
@@ -411,7 +433,7 @@
 
       <div class="eos-pair">
         <div class="eos-mini">
-          <div class="eos-mini__pic"><img src="images/books-and-supplies.jpg" alt="Stacks of exercise books prepared for participants" loading="lazy" style="object-position:50% 60%"></div>
+          <div class="eos-mini__pic"><img src="images/blue-books-and-pens.jpg" alt="Foundation pens standing on a stack of blue exercise books" loading="lazy" style="object-position:50% 92%"></div>
           <div class="eos-mini__body">
             <h3>Books and Educational Supplies</h3>
             <p>Books, writing materials, pens, and school bags were provided to participants to support their educational needs and encourage continued learning beyond the summit.</p>
@@ -483,5 +505,34 @@
       if(p<1)requestAnimationFrame(tick);
     })(t0);
   },{threshold:.4}).observe(el);
+})();
+(function(){
+  var box=document.querySelector('.eos [data-eos-slides]');
+  if(!box)return;
+  var imgs=box.querySelectorAll('img'),n=imgs.length,cur=0,timer=null;
+  if(n<2)return;
+  var dots=document.createElement('div');dots.className='eos-dots';
+  var btns=[].map.call(imgs,function(_,i){
+    var b=document.createElement('button');b.type='button';
+    b.setAttribute('aria-label','Show photo '+(i+1)+' of '+n);
+    b.addEventListener('click',function(){show(i);start();});
+    dots.appendChild(b);return b;
+  });
+  box.appendChild(dots);
+  function show(i){
+    imgs[cur].classList.remove('is-on');btns[cur].removeAttribute('aria-current');
+    cur=(i+n)%n;
+    imgs[cur].classList.add('is-on');btns[cur].setAttribute('aria-current','true');
+  }
+  function stop(){clearInterval(timer);timer=null;}
+  function start(){
+    stop();
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    timer=setInterval(function(){if(!document.hidden)show(cur+1);},4500);
+  }
+  btns[0].setAttribute('aria-current','true');
+  box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',start);
+  box.addEventListener('focusin',stop);box.addEventListener('focusout',start);
+  start();
 })();
 </script>
