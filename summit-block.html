@@ -1,0 +1,487 @@
+<!-- Edo 1000 Girls Summit 2026: page content block.
+     Paste this whole file into an Elementor "HTML" widget on a full-width page.
+     Image paths point to images/...; swap them for Media Library URLs after upload. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+  /* Brand tokens, taken from the live site's Elementor kit */
+  .eos{
+    --eos-indigo:#3E4195; --eos-orange:#F58532; --eos-orange-wash:#F686341A; --eos-soft:#F7F7F7;
+    --eos-ink:#141313; --eos-text:#4B4F58; --eos-mist:#EAE9E9;
+    --eos-display:"Fjalla One",Impact,sans-serif; --eos-ui:"Open Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-family:var(--eos-ui);
+    font-size:17px;line-height:1.7;color:var(--eos-text);background:#fff;width:100%;overflow-wrap:break-word;text-align:left;
+  }
+  .eos *,.eos *::before,.eos *::after{box-sizing:border-box}
+  .eos h1,.eos h2,.eos h3,.eos p,.eos ul,.eos ol,.eos li,.eos dl,.eos dt,.eos dd,.eos figure{margin:0;padding:0}
+  .eos ul,.eos ol{list-style:none}
+  .eos h1,.eos h2,.eos h3{font-family:var(--eos-display);font-weight:500;color:var(--eos-ink);letter-spacing:-.5px;text-transform:none;text-wrap:balance}
+  .eos img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;box-shadow:none}
+  .eos .eos-wrap{max-width:1248px;margin:0 auto;padding:0 24px}
+  .eos .eos-sec{padding:96px 0}
+  .eos .eos-soft{background:var(--eos-soft)}
+  .eos .eos-h2{font-size:45px;line-height:50px}
+  .eos .eos-copy p+p{margin-top:18px}
+  .eos .eos-two{display:grid;gap:72px;align-items:center}
+  .eos .eos-pic{border-radius:16px;overflow:hidden;background:var(--eos-mist)}
+
+  /* Pill label: same component the site uses above its section titles */
+  .eos .eos-pill{display:inline-flex;align-items:center;gap:8px;background:var(--eos-orange-wash);color:var(--eos-orange);font-family:var(--eos-ui);font-size:15px;line-height:1.3;font-weight:600;padding:6px 12px;border-radius:8px;text-decoration:none}
+  .eos .eos-pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--eos-orange);flex:none}
+
+  /* Hero: summit hall photo under a brand-indigo wash */
+  .eos .eos-hero{position:relative;padding:76px 0 156px;background:var(--eos-indigo) center/cover no-repeat;color:#fff}
+  .eos .eos-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(62,65,149,.95) 25%,rgba(62,65,149,.6))}
+  .eos .eos-hero .eos-wrap{position:relative}
+  .eos .eos-hero h1{color:#fff;font-size:76px;line-height:1.05}
+  .eos .eos-hero__theme{margin-top:20px;font-family:var(--eos-display);font-size:30px;line-height:1.25;letter-spacing:-.3px;color:var(--eos-orange)}
+  .eos .eos-hero__meta{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px 14px;font-family:var(--eos-ui);font-size:15px;line-height:1.45;font-weight:600}
+  .eos .eos-hero__meta li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:8px 14px}
+
+  /* At a glance: white card overlapping the hero */
+  .eos .eos-glance{position:relative;z-index:2;margin-top:-96px}
+  .eos .eos-glance__card{background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(20,19,19,.14);padding:36px 40px 30px}
+  .eos .eos-glance h2{font-size:26px;line-height:1.2;margin-bottom:22px}
+  .eos .eos-stats{display:grid;grid-template-columns:1.5fr repeat(3,1fr)}
+  .eos .eos-stat{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:18px 28px;border-left:1px solid var(--eos-mist)}
+  .eos .eos-stat dd{font-family:var(--eos-display);font-size:60px;line-height:1;color:var(--eos-indigo);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+  .eos .eos-stat dt{margin-top:8px;font-size:16px;line-height:1.35;font-weight:600;color:var(--eos-text)}
+  .eos .eos-stat--lead{border-left:0;padding-left:0;justify-content:center}
+  /* second group of figures: indigo panel inside the card */
+  .eos .eos-given{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;padding:26px 8px;background:var(--eos-indigo);border-radius:12px}
+  .eos .eos-given div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:2px 28px;border-left:1px solid rgba(255,255,255,.22)}
+  .eos .eos-given div:first-child{border-left:0}
+  .eos .eos-given dd{font-family:var(--eos-display);font-size:50px;line-height:1;color:#fff;letter-spacing:-.5px}
+  .eos .eos-given dd i{font-style:normal}
+  .eos .eos-given dt{margin-top:8px;font-size:16px;line-height:1.35;font-weight:600;color:rgba(255,255,255,.88)}
+  .eos .eos-stat--lead dd{font-size:104px;color:var(--eos-orange)}
+  .eos .eos-stat--lead dt{font-size:19px;color:var(--eos-ink)}
+  .eos .eos-glance__note{margin-top:24px;padding-top:20px;border-top:1px solid var(--eos-mist);font-size:14.5px;line-height:1.65}
+
+  /* Intro with photo pair */
+  .eos .eos-intro .eos-two{grid-template-columns:7fr 5fr;align-items:start}
+  .eos .eos-lead{font-size:23px;line-height:1.5;color:var(--eos-ink)}
+  .eos .eos-duo{position:relative;padding:0 0 64px 56px}
+  .eos .eos-duo .eos-pic:first-child{aspect-ratio:4/5}
+  .eos .eos-duo .eos-pic:last-child{position:absolute;left:0;bottom:0;width:58%;aspect-ratio:4/3;border:8px solid #fff;border-radius:22px}
+
+  /* Photo + text */
+  .eos .eos-future .eos-two{grid-template-columns:5fr 7fr}
+  .eos .eos-future .eos-pic{aspect-ratio:1/1}
+  .eos .eos-future .eos-h2{margin-bottom:24px}
+
+  /* Objectives */
+  .eos .eos-goals .eos-two{grid-template-columns:5fr 7fr;align-items:start}
+  .eos .eos-goals__side{position:sticky;top:120px}
+  .eos .eos-goals__side .eos-h2{margin-bottom:24px}
+  .eos .eos-areas{display:grid;gap:14px}
+  .eos .eos-areas li{display:grid;grid-template-columns:84px 1fr;background:var(--eos-soft);border-radius:16px;overflow:hidden}
+  .eos .eos-areas b{display:grid;place-items:center;background:var(--eos-indigo);color:#fff;font-family:var(--eos-display);font-weight:500;font-size:36px}
+  .eos .eos-areas div{padding:20px 26px 22px}
+  .eos .eos-areas strong{display:block;font-family:var(--eos-display);font-weight:500;font-size:23px;line-height:1.25;letter-spacing:-.3px;color:var(--eos-ink)}
+  .eos .eos-areas span{display:block;margin-top:5px;font-size:16px;line-height:1.6}
+  .eos .eos-sdg{margin-top:28px;padding-top:26px;border-top:1px solid var(--eos-mist)}
+  .eos .eos-sdg ul{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .eos .eos-sdg li{font-family:var(--eos-ui);font-size:13px;line-height:1.3;font-weight:600;color:var(--eos-indigo);border:1px solid var(--eos-indigo);border-radius:8px;padding:6px 10px}
+  .eos .eos-sdg p{font-size:15px;line-height:1.7}
+
+  /* Keynotes */
+  .eos .eos-head{max-width:780px;margin:0 auto 48px;text-align:center}
+  .eos .eos-head p{margin-top:16px}
+  .eos .eos-talks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .eos .eos-talk{background:#fff;border-radius:16px;box-shadow:0 0 25px rgba(0,0,0,.08);overflow:hidden}
+  .eos .eos-talk__pic{position:relative;aspect-ratio:3/2}
+  .eos .eos-talk__pic b{position:absolute;left:28px;bottom:-26px;width:56px;height:56px;display:grid;place-items:center;background:var(--eos-orange);color:#fff;border-radius:12px;font-family:var(--eos-display);font-weight:500;font-size:28px}
+  .eos .eos-talk__body{padding:46px 28px 32px}
+  .eos .eos-talk h3{font-size:27px;line-height:1.2}
+  .eos .eos-talk__who{margin-top:8px;font-family:var(--eos-ui);font-size:14px;font-weight:700;color:var(--eos-indigo)}
+  .eos .eos-talk__body p:last-child{margin-top:14px;font-size:16px;line-height:1.65}
+  .eos .eos-swipe{display:none}
+
+  /* Beyond the classroom */
+  .eos .eos-stage{background:var(--eos-indigo) url("https://emmanuelosemotafoundation.org/wp-content/uploads/2026/03/Shape-03.webp") center/cover no-repeat;color:var(--eos-mist)}
+  .eos .eos-stage .eos-two{grid-template-columns:5fr 7fr;gap:64px}
+  .eos .eos-stage .eos-h2{color:#fff;margin-bottom:24px}
+  .eos .eos-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .eos .eos-mosaic .eos-pic{aspect-ratio:4/3;background:rgba(255,255,255,.12)}
+  .eos .eos-mosaic .eos-pic:first-child{grid-column:1/-1;aspect-ratio:2/1}
+
+  /* Support: two feature rows, then two photo cards */
+  .eos .eos-give__top{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:end;margin-bottom:56px}
+  .eos .eos-row{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:center}
+  .eos .eos-row+.eos-row{margin-top:72px}
+  .eos .eos-row--flip{grid-template-columns:5fr 7fr}
+  .eos .eos-row--flip .eos-row__media{order:2}
+  .eos .eos-row__media{position:relative}
+  .eos .eos-row__media .eos-pic{aspect-ratio:16/10}
+  .eos .eos-chip{position:absolute;right:-24px;bottom:-24px;display:flex;align-items:center;gap:14px;background:var(--eos-indigo);color:#fff;border-radius:16px;padding:16px 24px 18px}
+  .eos .eos-row--flip .eos-chip{right:auto;left:-24px}
+  .eos .eos-chip b{font-family:var(--eos-display);font-weight:500;font-size:56px;line-height:1;letter-spacing:-.5px}
+  .eos .eos-chip b i{font-style:normal;color:var(--eos-orange)}
+  .eos .eos-chip span{font-family:var(--eos-ui);font-size:14px;line-height:1.3;font-weight:600;max-width:110px}
+  .eos .eos-row h3{font-size:36px;line-height:1.18;margin-top:16px}
+  .eos .eos-row p{margin-top:16px}
+  .eos .eos-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:96px}
+  .eos .eos-mini{background:var(--eos-soft);border-radius:16px;overflow:hidden}
+  .eos .eos-mini__pic{aspect-ratio:16/9}
+  .eos .eos-mini__body{padding:28px 32px 34px}
+  .eos .eos-mini h3{font-size:28px;line-height:1.2}
+  .eos .eos-mini p{margin-top:10px;font-size:16px;line-height:1.65}
+
+  /* Looking ahead */
+  .eos .eos-ahead__top{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:end}
+  .eos .eos-ahead__lead{font-size:23px;line-height:1.5;color:var(--eos-ink)}
+  .eos .eos-ahead .eos-pic{margin-top:48px;aspect-ratio:2.4/1}
+  .eos .eos-points{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+  .eos .eos-points p{font-size:16.5px;line-height:1.7}
+
+  /* Appreciation: closing band */
+  .eos .eos-close{background:var(--eos-indigo);color:var(--eos-mist)}
+  .eos .eos-close .eos-two{grid-template-columns:1fr 1fr;gap:64px}
+  .eos .eos-close .eos-h2{color:#fff;margin-bottom:24px}
+  .eos .eos-close .eos-pic{aspect-ratio:3/2;background:rgba(255,255,255,.12)}
+  .eos .eos-voice{margin-top:80px;padding-top:72px;border-top:1px solid rgba(255,255,255,.2);text-align:center}
+  .eos .eos-voice p{max-width:680px;margin-left:auto;margin-right:auto;font-size:19px;line-height:1.65}
+  .eos .eos-voice p.eos-voice__lines{max-width:none;margin-top:24px;margin-bottom:30px;font-family:var(--eos-display);font-size:68px;line-height:1.12;letter-spacing:-.5px;color:#fff}
+  .eos .eos-voice__lines span{display:block}
+  .eos .eos-voice__lines em{font-style:normal;color:var(--eos-orange)}
+  .eos .eos-voice p.eos-voice__next{margin-top:14px;font-weight:700;color:#fff}
+
+  @media(max-width:1024px){
+    .eos .eos-sec{padding:72px 0}
+    .eos .eos-two,.eos .eos-give__top{gap:40px}
+    .eos .eos-h2{font-size:40px;line-height:45px}
+    .eos .eos-hero h1{font-size:58px}
+    .eos .eos-stats{grid-template-columns:repeat(3,1fr)}
+    .eos .eos-stat{border-left:0;border-top:1px solid var(--eos-mist);padding:18px 16px 18px 0}
+    .eos .eos-stat--lead{grid-column:1/-1;border-top:0;padding:0 0 18px}
+    .eos .eos-given div{padding:2px 22px}
+    .eos .eos-given dd{font-size:44px}
+    .eos .eos-intro .eos-two,.eos .eos-future .eos-two,.eos .eos-goals .eos-two,.eos .eos-stage .eos-two,.eos .eos-close .eos-two,.eos .eos-give__top,.eos .eos-ahead__top,.eos .eos-row,.eos .eos-row--flip{grid-template-columns:1fr}
+    /* stacked: the five areas follow "five key areas:" directly, SDG note moves below them */
+    .eos .eos-goals .eos-two{display:flex;flex-direction:column;gap:0}
+    .eos .eos-goals__side{display:contents}
+    .eos .eos-areas{margin-top:28px}
+    .eos .eos-sdg{order:3}
+    .eos .eos-duo{display:grid;grid-template-columns:3fr 2fr;gap:16px;padding:0}
+    .eos .eos-duo .eos-pic:first-child,.eos .eos-duo .eos-pic:last-child{position:static;width:auto;aspect-ratio:auto;height:300px;border:0;border-radius:16px}
+    .eos .eos-future .eos-pic{aspect-ratio:16/9}
+    .eos .eos-talks{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+    .eos .eos-row,.eos .eos-ahead__top{gap:40px}
+    .eos .eos-row--flip .eos-row__media{order:0}
+    .eos .eos-row__media{margin:0 24px 24px 0}
+    .eos .eos-row--flip .eos-row__media{margin:0 0 24px 24px}
+    .eos .eos-pair{margin-top:72px}
+    .eos .eos-points{grid-template-columns:1fr;gap:20px}
+    .eos .eos-voice p.eos-voice__lines{font-size:54px}
+  }
+  @media(max-width:767px){
+    .eos{font-size:16px}
+    .eos .eos-wrap{padding:0 20px}
+    .eos .eos-sec{padding:56px 0}
+    .eos .eos-h2{font-size:34px;line-height:40px}
+    .eos .eos-hero{padding:48px 0 130px}
+    .eos .eos-hero h1{font-size:42px}
+    .eos .eos-hero__theme{font-size:23px}
+    .eos .eos-glance__card{padding:26px 22px 22px}
+    .eos .eos-stat{padding:16px 6px 2px 14px;border-left:1px solid var(--eos-mist)}
+    .eos .eos-stat:nth-child(2){padding-left:0;border-left:0}
+    .eos .eos-given{grid-template-columns:1fr;margin-top:22px;padding:6px 20px}
+    .eos .eos-given div{flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:14px;padding:14px 0;border-left:0;border-top:1px solid rgba(255,255,255,.22)}
+    .eos .eos-given div:first-child{border-top:0}
+    .eos .eos-given dd{flex:0 0 118px;font-size:34px}
+    .eos .eos-given dt{margin-top:0;font-size:14px}
+    .eos .eos-stat dd{font-size:40px}
+    .eos .eos-stat dt{font-size:14px}
+    .eos .eos-stat.eos-stat--lead{padding:0 0 16px;border-left:0}
+    .eos .eos-glance__note{font-size:14px;margin-top:20px;padding-top:18px}
+    .eos .eos-hero__meta{font-size:14px;gap:8px}
+    .eos .eos-stat--lead dd{font-size:76px}
+    .eos .eos-lead{font-size:20px}
+    .eos .eos-duo .eos-pic:first-child,.eos .eos-duo .eos-pic:last-child{height:190px}
+    .eos .eos-future .eos-pic{aspect-ratio:4/3}
+    .eos .eos-areas li{grid-template-columns:60px 1fr}
+    .eos .eos-areas b{font-size:28px}
+    .eos .eos-areas div{padding:16px 18px 18px}
+    .eos .eos-areas strong{font-size:21px}
+    .eos .eos-head{margin-bottom:28px;text-align:left}
+    /* keynotes become a swipeable row on phones */
+    .eos .eos-talks{display:flex;gap:14px;max-width:none;margin:0 -20px;padding:6px 20px 26px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .eos .eos-talks::-webkit-scrollbar{display:none}
+    .eos .eos-talk{flex:0 0 86%;scroll-snap-align:center}
+    .eos .eos-talk__body{padding:42px 22px 26px}
+    .eos .eos-talk h3{font-size:25px}
+    .eos .eos-talk__body p:last-child{font-size:15.5px}
+    .eos .eos-swipe{display:flex;align-items:center;gap:8px;margin-top:-6px;font-family:var(--eos-ui);font-size:13px;font-weight:600;color:var(--eos-indigo)}
+    .eos .eos-swipe::after{content:"";flex:none;width:28px;height:2px;background:var(--eos-orange);border-radius:2px}
+    .eos .eos-give__top{margin-bottom:40px}
+    .eos .eos-row+.eos-row{margin-top:56px}
+    .eos .eos-row h3{font-size:30px}
+    .eos .eos-chip{padding:12px 18px 14px;gap:12px}
+    .eos .eos-chip b{font-size:42px}
+    .eos .eos-pair{grid-template-columns:1fr;margin-top:56px}
+    .eos .eos-mini__body{padding:24px 22px 28px}
+    .eos .eos-mini h3{font-size:25px}
+    .eos .eos-ahead__lead{font-size:20px}
+    .eos .eos-ahead .eos-pic{margin-top:36px;aspect-ratio:16/9}
+    .eos .eos-points{margin-top:28px;gap:0}
+    .eos .eos-points p{padding:18px 0;border-top:1px solid rgba(20,19,19,.12)}
+    .eos .eos-points p:last-child{padding-bottom:0}
+    .eos .eos-voice{margin-top:56px;padding-top:48px}
+    .eos .eos-voice p{font-size:17px}
+    .eos .eos-voice p.eos-voice__lines{font-size:38px}
+  }
+</style>
+
+<article class="eos">
+
+  <header class="eos-hero" style="background-image:url(images/hero-summit-hall.jpg)">
+    <div class="eos-wrap">
+      <h1>Edo 1000 Girls Summit 2026</h1>
+      <p class="eos-hero__theme">Invest in a Girl. Power the Future. Protect Her Freedom.</p>
+      <ul class="eos-hero__meta">
+        <li>November 20, 2026</li>
+        <li>Victor Uwaifo Creative Hub, Benin City, Edo State, Nigeria</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="eos-glance" aria-labelledby="eos-glance-h">
+    <div class="eos-wrap">
+      <div class="eos-glance__card">
+        <h2 id="eos-glance-h">The Summit at a Glance</h2>
+        <dl class="eos-stats">
+          <div class="eos-stat eos-stat--lead"><dt>girls in attendance</dt><dd><span data-eos-count="1000">1,000</span>+</dd></div>
+          <div class="eos-stat"><dt>schools represented</dt><dd>10+</dd></div>
+          <div class="eos-stat"><dt>laptops awarded</dt><dd>10</dd></div>
+          <div class="eos-stat"><dt>WAEC fee scholarships</dt><dd>12+</dd></div>
+        </dl>
+        <dl class="eos-given">
+          <div><dt>educational supplies distributed</dt><dd>3,000<i>+</i></dd></div>
+          <div><dt>sanitary pads</dt><dd>25,000<i>+</i></dd></div>
+          <div><dt>menstrual pack distributed</dt><dd>2,500<i>+</i></dd></div>
+        </dl>
+        <p class="eos-glance__note">These figures document the summit’s reported reach and delivered activities. The educational sessions, awards, and support provided opportunities for longer-term benefits. The Foundation will continue engaging with participating schools and conducting follow-up activities to monitor progress, assess outcomes, and document the programme’s longer-term impact.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="eos-sec eos-intro">
+    <div class="eos-wrap eos-two">
+      <div class="eos-copy">
+        <p class="eos-lead">The Emmanuel Osemota Foundation proudly convened the Edo 1000 Girls Summit 2026, bringing together more than 1,000 adolescent girls and young women for a day of education, empowerment, protection awareness, career guidance, creativity, and practical support.</p>
+        <p>The summit was built around a simple but powerful conviction: every girl deserves the opportunity to learn, discover her potential, make informed decisions, and pursue her dreams in an environment where her dignity, safety, and future are protected.</p>
+        <p>With 1,010 girls in attendance, aged 13 to 21, representing nine secondary schools and three post-secondary institutions, the summit provided a platform for participants to engage with issues that directly affect their lives, education, personal development, and future opportunities.</p>
+        <p>More than a gathering, the Edo 1000 Girls Summit 2026 reflected the Foundation’s commitment to building a generation of informed, confident, and empowered young women.</p>
+      </div>
+      <div class="eos-duo">
+        <figure class="eos-pic"><img src="images/audience-and-stage.jpg" alt="A full hall of students facing the summit stage during a presentation" loading="lazy" style="object-position:38% 50%"></figure>
+        <figure class="eos-pic"><img src="images/impact-entry-cover.jpg" alt="Students in school uniform smiling and waving at the camera" loading="lazy" style="object-position:40% 30%"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="eos-sec eos-soft eos-future">
+    <div class="eos-wrap eos-two">
+      <figure class="eos-pic"><img src="images/girls-cheering.jpg" alt="Students in the audience cheering with their arms raised" loading="lazy"></figure>
+      <div>
+        <h2 class="eos-h2">A Future Worth Investing In</h2>
+        <div class="eos-copy">
+          <p>Across many communities, girls continue to face barriers that can affect their educational progression, personal development, and future opportunities. These include exposure to human trafficking and exploitation, inadequate access to health education, financial barriers to academic advancement, and limited opportunities to explore emerging career pathways.</p>
+          <p>The Foundation recognises that empowering girls requires a comprehensive approach. Education must go hand in hand with protection, health awareness, personal development, and access to opportunities.</p>
+          <p>Through the Edo 1000 Girls Summit 2026, these priorities were brought together under one platform, giving participants the opportunity to learn from experienced speakers, engage with their peers, express their creativity, and access practical educational support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eos-sec eos-goals">
+    <div class="eos-wrap eos-two">
+      <div class="eos-goals__side">
+        <h2 class="eos-h2">Background and Objectives</h2>
+        <div class="eos-copy">
+          <p>Investing in girls requires more than access to education alone. It also means creating opportunities for them to develop confidence, make informed health decisions, explore career pathways, and understand how to protect their personal safety.</p>
+          <p>The Edo 1000 Girls Summit 2026 was organised by the Emmanuel Osemota Foundation to engage adolescent girls and young women from secondary schools and post-secondary institutions, with a focus on five key areas:</p>
+        </div>
+        <div class="eos-sdg">
+          <ul aria-label="Sustainable Development Goals 3, 4, 5 and 16">
+            <li>SDG 3</li><li>SDG 4</li><li>SDG 5</li><li>SDG 16</li>
+          </ul>
+          <p>The summit’s themes also align with the objectives of Sustainable Development Goals 3 (Good Health and Well-being), 4 (Quality Education), 5 (Gender Equality), and 16 (Peace, Justice and Strong Institutions). This reflects the programme’s areas of focus rather than a measured contribution to national SDG indicators.</p>
+        </div>
+      </div>
+      <ol class="eos-areas">
+        <li><b aria-hidden="true">1</b><div><strong>Protection and personal development</strong><span>Promoting awareness of human trafficking, exploitation, personal safety, dignity, and informed decision-making.</span></div></li>
+        <li><b aria-hidden="true">2</b><div><strong>Education and career opportunities</strong><span>Introducing participants to technology career pathways and encouraging academic achievement and personal development.</span></div></li>
+        <li><b aria-hidden="true">3</b><div><strong>Health and well-being</strong><span>Promoting menstrual hygiene education and awareness of the risks associated with drug abuse.</span></div></li>
+        <li><b aria-hidden="true">4</b><div><strong>Practical educational support</strong><span>Providing assistance through laptop awards, WAEC examination fee scholarships, books, school supplies, and welfare items.</span></div></li>
+        <li><b aria-hidden="true">5</b><div><strong>Youth engagement</strong><span>Creating opportunities for participation, creativity, self-expression, and peer interaction through competitions and performances.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="eos-sec eos-soft">
+    <div class="eos-wrap">
+      <div class="eos-head">
+        <h2 class="eos-h2">Three Keynote Sessions. Three Important Conversations.</h2>
+        <p>The educational programme featured three keynote sessions addressing important issues affecting the lives, choices, and future opportunities of girls.</p>
+      </div>
+      <div class="eos-talks" tabindex="0" role="group" aria-label="Keynote sessions">
+        <div class="eos-talk">
+          <div class="eos-talk__pic"><img src="images/keynote-trafficking-personal-development.jpg" alt="Speaker on stage during the Human Trafficking and Personal Development session" loading="lazy" style="object-position:50% 38%"><b aria-hidden="true">1</b></div>
+          <div class="eos-talk__body">
+            <h3>Human Trafficking &amp; Personal Development</h3>
+            <p class="eos-talk__who">Speaker: Miss Esohe Idehen</p>
+            <p>This session addressed human trafficking, exploitation, and personal development, placing the protection of girls and their future aspirations at the centre of the discussion. Participants were engaged on the importance of understanding trafficking-related risks and making informed decisions that protect their safety, dignity, and freedom. The presentation reinforced the need to equip girls with the awareness and confidence to recognise potential dangers and safeguard their futures.</p>
+          </div>
+        </div>
+        <div class="eos-talk">
+          <div class="eos-talk__pic"><img src="images/keynote-career-in-tech.jpg" alt="Speaker on stage during the Building a Career in Tech session" loading="lazy" style="object-position:50% 45%"><b aria-hidden="true">2</b></div>
+          <div class="eos-talk__body">
+            <h3>Building a Career in Tech</h3>
+            <p class="eos-talk__who">Speaker: Mr. Joseph Origho</p>
+            <p>As technology continues to reshape education, employment, innovation, and entrepreneurship, girls need opportunities to understand and explore the possibilities within the digital economy. This presentation introduced participants to career opportunities in technology and highlighted the growing importance of digital skills. It encouraged girls to look beyond traditional career expectations, explore technology-related fields, and recognise their potential to participate in an increasingly digital world.</p>
+          </div>
+        </div>
+        <div class="eos-talk">
+          <div class="eos-talk__pic"><img src="images/keynote-menstrual-hygiene.jpg" alt="Speaker presenting a slide on puberty during the Menstrual Hygiene and Drug Abuse session" loading="lazy" style="object-position:60% 50%"><b aria-hidden="true">3</b></div>
+          <div class="eos-talk__body">
+            <h3>Menstrual Hygiene &amp; Drug Abuse</h3>
+            <p class="eos-talk__who">Speaker: Dr. Oghenekaro Onoriose Hanunu</p>
+            <p>This session addressed two important aspects of adolescent health and well-being: menstrual hygiene and awareness of the dangers associated with drug abuse. Participants were encouraged to develop healthy habits, understand menstrual health, challenge misconceptions, and make informed decisions about their personal well-being. The conversation reinforced the importance of health education, dignity, and informed decision-making among young girls.</p>
+          </div>
+        </div>
+      </div>
+      <p class="eos-swipe" aria-hidden="true">Swipe for the next session</p>
+    </div>
+  </section>
+
+  <section class="eos-sec eos-stage">
+    <div class="eos-wrap eos-two">
+      <div>
+        <h2 class="eos-h2">Beyond the Classroom: Creativity, Confidence and Expression</h2>
+        <div class="eos-copy">
+          <p>The summit extended beyond formal presentations to create an engaging environment where girls could participate, express themselves, and demonstrate their abilities.</p>
+          <p>Three competitions encouraged active participation and engagement. Dance performances, songs, spoken-word poetry, and other creative presentations added an important dimension to the programme, allowing participants to showcase their talents, build confidence, interact with their peers, and celebrate their individual abilities.</p>
+          <p>The Foundation believes that empowering girls also means creating spaces where their voices, creativity, ideas, and leadership can flourish.</p>
+        </div>
+      </div>
+      <div class="eos-mosaic">
+        <figure class="eos-pic"><img src="images/performance-dance.jpg" alt="Four students performing a dance routine on the summit stage" loading="lazy" style="object-position:50% 60%"></figure>
+        <figure class="eos-pic"><img src="images/performance-singing.jpg" alt="Students singing on stage with a performer" loading="lazy"></figure>
+        <figure class="eos-pic"><img src="images/performance-group.jpg" alt="A group of students performing together on stage" loading="lazy" style="object-position:50% 35%"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="eos-sec">
+    <div class="eos-wrap">
+      <div class="eos-give__top">
+        <h2 class="eos-h2">Turning Inspiration into Tangible Opportunities</h2>
+        <div class="eos-copy">
+          <p>At the Emmanuel Osemota Foundation, we believe that encouraging girls to dream must be accompanied by practical efforts to help make those dreams achievable.</p>
+          <p>At the 2026 summit, this commitment was reflected in several forms of educational and welfare support.</p>
+        </div>
+      </div>
+
+      <div class="eos-row">
+        <div class="eos-row__media">
+          <figure class="eos-pic"><img src="images/laptop-recipients.jpg" alt="Three students holding the boxed laptops they were awarded" loading="lazy" style="object-position:50% 45%"></figure>
+          <div class="eos-chip" aria-hidden="true"><b>10</b><span>laptops awarded</span></div>
+        </div>
+        <div>
+          <span class="eos-pill">Digital Inclusion</span>
+          <h3>10 Laptops Awarded</h3>
+          <p>Ten laptops were awarded to support access to digital learning and technology-enabled educational opportunities. As technology becomes increasingly important in education, research, and professional development, access to computers can open new opportunities for learning and discovery.</p>
+        </div>
+      </div>
+
+      <div class="eos-row eos-row--flip">
+        <div class="eos-row__media">
+          <figure class="eos-pic"><img src="images/students-taking-notes.jpg" alt="Students taking notes during a summit session" loading="lazy" style="object-position:50% 35%"></figure>
+          <div class="eos-chip" aria-hidden="true"><b>12<i>+</i></b><span>WAEC fee scholarships</span></div>
+        </div>
+        <div>
+          <span class="eos-pill">Educational Advancement</span>
+          <h3>WAEC Examination Fee Scholarships</h3>
+          <p>More than 12 WAEC examination fee scholarships were awarded to support students preparing for the West African Senior School Certificate Examination. This assistance was intended to help reduce examination-related financial barriers and support students as they pursue an important milestone in their secondary education.</p>
+        </div>
+      </div>
+
+      <div class="eos-pair">
+        <div class="eos-mini">
+          <div class="eos-mini__pic"><img src="images/books-and-supplies.jpg" alt="Stacks of exercise books prepared for participants" loading="lazy" style="object-position:50% 60%"></div>
+          <div class="eos-mini__body">
+            <h3>Books and Educational Supplies</h3>
+            <p>Books, writing materials, pens, and school bags were provided to participants to support their educational needs and encourage continued learning beyond the summit.</p>
+          </div>
+        </div>
+        <div class="eos-mini">
+          <div class="eos-mini__pic"><img src="images/girls-with-bags.jpg" alt="Smiling students in the audience holding the bags they received" loading="lazy" style="object-position:50% 35%"></div>
+          <div class="eos-mini__body">
+            <h3>Menstrual Health and Welfare Support</h3>
+            <p>Sanitary pads and other welfare items were distributed to participants. This support complemented the summit’s menstrual hygiene education and reinforced the importance of health, dignity, and well-being.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eos-sec eos-soft eos-ahead">
+    <div class="eos-wrap">
+      <div class="eos-ahead__top">
+        <h2 class="eos-h2">Looking Ahead</h2>
+        <p class="eos-ahead__lead">The Edo 1000 Girls Summit 2026 is part of the Emmanuel Osemota Foundation’s broader commitment to advancing girls’ education, protection, health, and empowerment.</p>
+      </div>
+      <figure class="eos-pic"><img src="images/school-group.jpg" alt="A school group standing together in front of the Edo 1000 Girls Summit backdrop" loading="lazy"></figure>
+      <div class="eos-points">
+        <p>The experience has strengthened our determination to expand educational opportunities, improve access to digital learning, advance menstrual health awareness, promote protection education, and create more platforms for young women to develop confidence and leadership.</p>
+        <p>We recognise that sustained progress requires collaboration with schools, government institutions, educators, development organisations, donors, and other stakeholders. These relationships are essential to extending opportunities to more girls, particularly those in underserved communities.</p>
+        <p>As we continue monitoring progress and following up with participating schools, our vision is to grow the Edo 1000 Girls Summit into a sustained platform through which girls can access knowledge, discover opportunities, develop their abilities, and become active contributors to their communities and society.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="eos-sec eos-close">
+    <div class="eos-wrap">
+      <div class="eos-two">
+        <div>
+          <h2 class="eos-h2">Our Appreciation</h2>
+          <div class="eos-copy">
+            <p>The Emmanuel Osemota Foundation Inc. gives all glory to Almighty God, whose wisdom and grace made this mission possible.</p>
+            <p>We also extend our sincere appreciation to our supporters, donors, and partners whose contributions and encouragement helped make the Edo 1000 Girls Summit 2026 possible.</p>
+            <p>We are grateful to our keynote speakers for sharing their knowledge and experience, and to the participating schools, teachers, summit planning committee, volunteers, community stakeholders, the Edo State Ministry of Education, and everyone who contributed their time and resources to the successful delivery of the programme.</p>
+          </div>
+        </div>
+        <figure class="eos-pic"><img src="images/summit-team.jpg" alt="The summit team and volunteers gathered in front of the Edo 1000 Girls Summit backdrop" loading="lazy"></figure>
+      </div>
+
+      <div class="eos-voice">
+        <p>Most importantly, we celebrate every girl who participated in the summit.</p>
+        <p class="eos-voice__lines"><span>Your <em>dreams</em> matter.</span><span>Your <em>education</em> matters.</span><span>Your <em>voice</em> matters.</span><span>Your <em>future</em> matters.</span></p>
+        <p>We do not simply want girls to imagine a better future. We want to help create the opportunities that make that future possible.</p>
+        <p class="eos-voice__next">We look forward to welcoming you to the next edition of the Edo 1000 Girls Summit in 2027.</p>
+      </div>
+    </div>
+  </section>
+
+</article>
+
+<script>
+(function(){
+  var el=document.querySelector('.eos [data-eos-count]');
+  if(!el||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var end=+el.getAttribute('data-eos-count'),done=false;
+  new IntersectionObserver(function(entries,io){
+    if(done||!entries[0].isIntersecting)return;
+    done=true;io.disconnect();
+    var t0=performance.now(),dur=1400;
+    (function tick(now){
+      var p=Math.min(1,(now-t0)/dur);
+      el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('en-US');
+      if(p<1)requestAnimationFrame(tick);
+    })(t0);
+  },{threshold:.4}).observe(el);
+})();
+</script>
